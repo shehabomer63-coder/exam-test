@@ -403,6 +403,8 @@
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-whatsapp { background: linear-gradient(135deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%); color: #fff; box-shadow: 0 4px 12px rgba(18, 140, 126, 0.25); }
     .btn-next { background: linear-gradient(135deg, #b8860b 0%, var(--accent) 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25); }
+    .btn-prev { background: linear-gradient(135deg, #2b4c65 0%, #3d6b8d 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(15, 61, 94, 0.2); }
+    .btn-prev:hover { transform: translateY(-1px); opacity: 0.95; }
 
     .btn-primary:hover, .btn-secondary:hover, .btn-whatsapp:hover, .btn-next:hover { transform: translateY(-1px); opacity: 0.95; }
 
@@ -512,6 +514,10 @@
     <div id="quiz-container"></div>
 
     <div class="actions">
+      <a class="btn-prev" href="sudanese_combinatorics_quiz_ar_sup.html">
+        <span>➡</span>
+        <span>الرجوع إلى الباب الأول</span>
+      </a>
       <button class="btn-primary" onclick="showFinalResult()">عرض النتيجة النهائية</button>
       <button class="btn-secondary" onclick="resetQuiz()">إعادة الاختبار</button>
       <a class="btn-next" href="#next-exam" onclick="return handleNextExam(event)">

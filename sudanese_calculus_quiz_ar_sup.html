@@ -390,6 +390,8 @@
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-whatsapp { background: linear-gradient(135deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%); color: #fff; box-shadow: 0 4px 12px rgba(18, 140, 126, 0.25); }
     .btn-next { background: linear-gradient(135deg, #b8860b 0%, var(--accent) 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25); }
+    .btn-prev { background: linear-gradient(135deg, #2b4c65 0%, #3d6b8d 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(15, 61, 94, 0.2); }
+    .btn-prev:hover { transform: translateY(-1px); opacity: 0.95; }
 
     .btn-primary:hover, .btn-secondary:hover, .btn-whatsapp:hover, .btn-next:hover { transform: translateY(-1px); opacity: 0.95; }
 
@@ -459,7 +461,7 @@
   <header>
     <div class="teacher-badge">إعداد وتصميم: الأستاذ شهاب الدين البشرى عمر</div>
     <h1>اختبار تفاعلي: التفاضل</h1>
-    <p>الرياضيات المتخصصة — حسب المنهج السوداني (الباب الثالث • ٢٠ سؤالاً مع تصحيح فوري)</p>
+    <p>الرياضيات المتخصصة — حسب المنهج السوداني (الباب الثالث • ١٧ سؤالاً مع تصحيح فوري)</p>
   </header>
 
   <div class="container">
@@ -488,8 +490,8 @@
     </div>
 
     <div class="status-bar">
-      <div class="status-item">السؤال المُجاب: <span id="answered-count">٠</span> / ٢٠</div>
-      <div class="status-item">الدرجة الحالية: <span id="score-count">٠</span> / ٢٠</div>
+      <div class="status-item">السؤال المُجاب: <span id="answered-count">٠</span> / ١٧</div>
+      <div class="status-item">الدرجة الحالية: <span id="score-count">٠</span> / ١٧</div>
       <div class="status-owner">© أ. شهاب الدين البشرى</div>
       <div class="progress-wrap">
         <div class="progress-bar" id="progress-bar"></div>
@@ -499,6 +501,10 @@
     <div id="quiz-container"></div>
 
     <div class="actions">
+      <a class="btn-prev" href="sudanese_functions_limits_quiz_ar_sup.html">
+        <span>➡</span>
+        <span>الرجوع إلى الباب الثاني</span>
+      </a>
       <button class="btn-primary" onclick="showFinalResult()">عرض النتيجة النهائية</button>
       <button class="btn-secondary" onclick="resetQuiz()">إعادة الاختبار</button>
       <a class="btn-next" href="#next-exam" onclick="return handleNextExam(event)">
@@ -510,7 +516,7 @@
     <div class="result-box" id="result-box">
       <div class="score-circle">
         <span id="final-score">٠</span>
-        <span style="font-size: 0.88rem; font-weight: 600;">من ٢٠</span>
+        <span style="font-size: 0.88rem; font-weight: 600;">من ١٧</span>
       </div>
       <div class="result-msg" id="result-msg"></div>
 
@@ -813,42 +819,6 @@
         options: ["١٤", "١٨", "١٢", "١٧"],
         answer: 0,
         exp: `السرعة اللحظية <span class='math'>ع = ${frac("دف","دن")} = ٦ن + ٢</span>. عند ن = ٢: <span class='math'>٦(٢) + ٢ = ١٤</span>.`
-      },
-
-      // 18-20: القيم العظمى والصغرى والتزايد والتناقص
-      {
-        section: "القيم القصوى والتطبيقات",
-        badge: "badge-extrema",
-        q: `النقطة الحرجة للدالة <span class='math'>د(س) = س<sup>٢</sup> - ٦س + ٨</span> تقع عند:`,
-        options: ["س = ٣", "س = -٣", "س = ٦", "س = ٠"],
-        answer: 0,
-        exp: `نضع <span class='math'>د'(س) = ٢س - ٦ = ٠ ⇐ س = ٣</span>.`
-      },
-      {
-        section: "القيم القصوى والتطبيقات",
-        badge: "badge-extrema",
-        q: `للدالة <span class='math'>د(س) = -س<sup>٢</sup> + ٤س + ١</span> قيمة:`,
-        options: [
-          "عظمى محلية تساوي ٥",
-          "صغرى محلية تساوي ٥",
-          "عظمى محلية تساوي ١",
-          "لا توجد قيمة قصوى"
-        ],
-        answer: 0,
-        exp: `<span class='math'>د'(س) = -٢س + ٤ = ٠ ⇐ س = ٢</span>، و<span class='math'>د''(س) = -٢ < ٠</span> (عظمى). قيمتها <span class='math'>د(٢) = -٤ + ٨ + ١ = ٥</span>.`
-      },
-      {
-        section: "القيم القصوى والتطبيقات",
-        badge: "badge-extrema",
-        q: `تكون الدالة <span class='math'>د(س) = س<sup>٣</sup> - ٣س<sup>٢</sup></span> متزايدة في الفترة:`,
-        options: [
-          `( -∞ ، ٠ ) ∪ ( ٢ ، ∞ )`,
-          `( ٠ ، ٢ )`,
-          `( -∞ ، ٢ )`,
-          `( ٠ ، ∞ )`
-        ],
-        answer: 0,
-        exp: `<span class='math'>د'(س) = ٣س<sup>٢</sup> - ٦س = ٣س(س - ٢) > ٠</span> خارج الجذرين، أي في <span class='math'>( -∞ ، ٠ ) ∪ ( ٢ ، ∞ )</span>.`
       }
     ];
 
@@ -963,8 +933,8 @@
       document.getElementById("student-summary").innerHTML = `
         <strong>👤 اسم الطالب:</strong> ${studentName}<br/>
         <strong>📱 رقم الواتساب للتواصل:</strong> <span dir="ltr">${studentPhone}</span><br/>
-        <strong>🎯 الدرجة النهائية:</strong> ${toArabicDigits(score)} من ٢٠ (${toArabicDigits(pct)}٪)<br/>
-        <strong>📝 الأسئلة المُجابة:</strong> ${toArabicDigits(answered)} من ٢٠<br/>
+        <strong>🎯 الدرجة النهائية:</strong> ${toArabicDigits(score)} من ١٧ (${toArabicDigits(pct)}٪)<br/>
+        <strong>📝 الأسئلة المُجابة:</strong> ${toArabicDigits(answered)} من ١٧<br/>
         <strong>⚠️ أرقام الأسئلة التي بها أخطاء:</strong> ${wrongList}
       `;
 
@@ -973,7 +943,7 @@
         `نتيجة اختبار: التفاضل (الباب الثالث)\n` +
         `👤 اسم الطالب: ${studentName}\n` +
         `📱 رقم الواتساب: ${studentPhone}\n` +
-        `🎯 الدرجة: ${toArabicDigits(score)} / ٢٠ (${toArabicDigits(pct)}٪)\n` +
+        `🎯 الدرجة: ${toArabicDigits(score)} / ١٧ (${toArabicDigits(pct)}٪)\n` +
         `⚠️ الأسئلة التي بها أخطاء: ${wrongList}`;
 
       document.getElementById("whatsapp-send-btn").href =
