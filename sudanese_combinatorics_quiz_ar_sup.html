@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تفاعلي: مبدأ العد والمضاريب والتباديل والتوافيق - أ. شهاب الدين البشرى</title>
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --primary-light: #1e6091;
+      --teal: #168aad;
+      --accent: #d4a017;
+      --accent-soft: #fdf6e3;
+      --bg-start: #eef4f9;
+      --bg-end: #f9f6ef;
+      --card: #ffffff;
+      --text: #1c2833;
+      --muted: #566573;
+      --success: #157347;
+      --success-bg: #e8f5ee;
+      --danger: #b02a37;
+      --danger-bg: #fcebec;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #128C7E;
+      --border: #d4e0ea;
+      --math-bg: #f0f6fb;
+      --math-border: #bfd6e8;
+      --math-color: #0b324e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      color: var(--text);
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+
+    /* لافتة الترحيب عند فتح الاختبار */
+    .welcome-banner {
+      background: linear-gradient(135deg, #fffdf5 0%, #eef7fc 100%);
+      border: 2px solid var(--accent);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.06);
+    }
+
+    .welcome-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .sound-toggle {
+      background: #ffffff;
+      border: 1.5px solid var(--primary-light);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .sound-toggle:hover {
+      background: #eaf5fa;
+    }
+
+    .sound-toggle.muted {
+      opacity: 0.7;
+      border-color: var(--muted);
+      color: var(--muted);
+    }
+
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(15, 61, 94, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #0b2d48 0%, #165a84 55%, #168aad 100%);
+      color: #ffffff;
+      padding: 32px 18px 26px 18px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(11, 45, 72, 0.18);
+    }
+
+    .teacher-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 160, 23, 0.75);
+      color: #ffe8a3;
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.94;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 24px auto 48px auto;
+      padding: 0 14px;
+    }
+
+    /* بطاقة بيانات الطالب */
+    .student-info-card {
+      background: #ffffff;
+      border: 1.5px solid var(--teal);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.06);
+    }
+
+    .student-info-card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #2c4356;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: #f8fbfd;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--teal);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(22, 138, 173, 0.14);
+    }
+
+    .status-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+    }
+
+    .status-item {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .status-owner {
+      font-size: 0.88rem;
+      color: #7c5c0b;
+      background: var(--accent-soft);
+      border: 1px solid #e9d292;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 9px;
+      background: #e1ebf2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.answered-correct {
+      border-color: var(--success);
+      border-top-color: var(--success);
+    }
+
+    .question-card.answered-wrong {
+      border-color: var(--danger);
+      border-top-color: var(--danger);
+    }
+
+    .badge-counting { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+    .badge-factorial { background: #f3e5f5; color: #6a1b9a; border: 1px solid #e1bee7; }
+    .badge-perm { background: #e0f2f1; color: #004d40; border: 1px solid #b2dfdb; }
+    .badge-comb { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+    .badge-mix { background: #fce4ec; color: #880e4f; border: 1px solid #f8bbd0; }
+    .badge-proof { background: #e8eaf6; color: #1a237e; border: 1px solid #c5cae9; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.13rem;
+      font-weight: 700;
+      margin: 8px 0 16px 0;
+      line-height: 2;
+      color: #162432;
+    }
+
+    /* تنسيق متوازن ومضبوط للمعادلات الرياضية دون تضخم */
+
+    sup:not(.sup) {
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+      margin-right: 1px;
+    }
+    
+    .math {
+      font-family: "Times New Roman", "Amiri", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05em;
+      color: var(--math-color);
+      background: var(--math-bg);
+      border: 1px solid var(--math-border);
+      padding: 2px 8px;
+      margin: 2px 3px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+      direction: rtl;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .fact {
+      display: inline-block;
+      border-right: 1.8px solid var(--math-color);
+      border-bottom: 1.8px solid var(--math-color);
+      padding: 0 5px 1px 5px;
+      margin: 0 2px;
+      line-height: 1.2;
+      font-weight: 700;
+      font-size: 0.96em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.25;
+    }
+
+    .frac .num {
+      border-bottom: 1.6px solid var(--math-color);
+      padding: 0 6px 2px 6px;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 2px 6px 0 6px;
+      text-align: center;
+    }
+
+    .comb-perm {
+      display: inline-flex;
+      align-items: center;
+      direction: rtl;
+      margin: 0 2px;
+      vertical-align: middle;
+    }
+
+    .comb-perm .sup {
+      font-size: 0.7em;
+      align-self: flex-start;
+      margin-left: 1px;
+      margin-top: -1px;
+      line-height: 1;
+    }
+
+    .comb-perm .letter {
+      font-size: 1.02em;
+      padding: 0 1px;
+      line-height: 1;
+    }
+
+    .comb-perm .sub {
+      font-size: 0.7em;
+      align-self: flex-end;
+      margin-right: 1px;
+      margin-bottom: -1px;
+      line-height: 1;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f8fbfd;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+      line-height: 1.75;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: #eaf5fa;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .opt-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e1ecf4;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-label { background: var(--success); color: #fff; }
+    .option-btn.wrong .opt-label { background: var(--danger); color: #fff; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      line-height: 1.95;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--success-bg); border-right: 5px solid var(--success); color: #0e4a2b; }
+    .feedback.wrong { background: var(--danger-bg); border-right: 5px solid var(--danger); color: #781c24; }
+
+    .actions {
+      text-align: center;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-whatsapp, .btn-next {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 61, 94, 0.22);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(18, 140, 126, 0.25);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #b8860b 0%, var(--accent) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover, .btn-whatsapp:hover, .btn-next:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .result-box {
+      display: none;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9fc 100%);
+      border: 2.5px solid var(--accent);
+      border-radius: 18px;
+      padding: 30px 22px;
+      text-align: center;
+      margin-top: 26px;
+      box-shadow: 0 8px 24px rgba(15, 61, 94, 0.1);
+    }
+
+    .result-box.show { display: block; }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+      color: #fff;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      border: 5px solid var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .student-summary {
+      background: #f0f6fb;
+      border: 1px solid var(--math-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px auto;
+      max-width: 520px;
+      text-align: right;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    .result-msg {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: #2c4356;
+      background: #ffffff;
+      border-top: 3px solid var(--accent);
+      border-radius: 16px 16px 0 0;
+      font-size: 0.96rem;
+      margin-top: 36px;
+      padding: 20px 14px;
+    }
+
+    footer .author-name { color: var(--primary); font-weight: 800; font-size: 1.05rem; }
+    footer .motto { color: #9e730d; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="watermark">إعداد أ. شهاب الدين البشرى</div>
+
+  <header>
+    <div class="teacher-badge">إعداد وتصميم: الأستاذ شهاب الدين البشرى عمر</div>
+    <h1>اختبار تفاعلي: مبدأ العد والمضاريب والتباديل والتوافيق</h1>
+    <p>الرياضيات المتخصصة — حسب المنهج السوداني (الباب الأول • ٢٠ سؤالاً مع تصحيح فوري)</p>
+  </header>
+
+  <div class="container">
+    <!-- عبارة الترحيب عند فتح الاختبار -->
+    <div class="welcome-banner" id="welcome-banner">
+      <p class="welcome-text">
+        السلام عليكم ورحمة الله وبركاته.. مرحباً بكم في قاعة اختبارات الرياضيات مع الأستاذ شهاب الدين البشرى
+      </p>
+      <button type="button" class="sound-toggle" id="sound-toggle-btn" onclick="toggleSound()">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">الأصوات: مفعّلة</span>
+      </button>
+    </div>
+
+    <!-- بيانات الطالب قبل البدء -->
+    <div class="student-info-card">
+      <h2>بيانات الطالب (تظهر مع النتيجة لإرسالها للأستاذ للتصحيح والمتابعة)</h2>
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="student-name">اسم الطالب الرباعي:</label>
+          <input type="text" id="student-name" placeholder="مثال: محمد أحمد علي حسن" />
+        </div>
+        <div class="input-group">
+          <label for="student-whatsapp">رقم التواصل (واتساب):</label>
+          <input type="tel" id="student-whatsapp" placeholder="مثال: 0912345678 أو +249..." dir="ltr" style="text-align: right;" />
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-item">السؤال المُجاب: <span id="answered-count">٠</span> / ٢٠</div>
+      <div class="status-item">الدرجة الحالية: <span id="score-count">٠</span> / ٢٠</div>
+      <div class="status-owner">© أ. شهاب الدين البشرى</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="showFinalResult()">عرض النتيجة النهائية</button>
+      <button class="btn-secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+      <!-- عدّل رابط الاختبار التالي هنا لاحقاً -->
+      <a class="btn-next" href="#next-exam" onclick="return handleNextExam(event)">
+        <span>انتقل إلى الاختبار التالي</span>
+        <span>⬅</span>
+      </a>
+    </div>
+
+    <div class="result-box" id="result-box">
+      <div class="score-circle">
+        <span id="final-score">٠</span>
+        <span style="font-size: 0.88rem; font-weight: 600;">من ٢٠</span>
+      </div>
+      <div class="result-msg" id="result-msg"></div>
+
+      <div class="student-summary" id="student-summary"></div>
+
+      <div class="result-actions">
+        <a id="whatsapp-send-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener">
+          <span>إرسال النتيجة للأستاذ عبر واتساب</span>
+          <span>📲</span>
+        </a>
+        <a class="btn-next" href="#next-exam" onclick="return handleNextExam(event)">
+          <span>انتقل إلى الاختبار التالي</span>
+          <span>⬅</span>
+        </a>
+      </div>
+
+      <div class="teacher-badge" style="background: var(--accent-soft); color: #7c5c0b; margin-top: 16px;">
+        مع تحيات الأستاذ شهاب الدين البشرى عمر
+      </div>
+    </div>
+
+    <footer>
+      <div class="author-name">جميع الحقوق محفوظة © الأستاذ شهاب الدين البشرى عمر</div>
+      <div>سلسلة اختبارات الرياضيات المتخصصة — الشهادة السودانية</div>
+      <div class="motto">الرياضيات فهم وليس حفظ</div>
+    </footer>
+  </div>
+
+  <script>
+    // ===== ضع رقم واتساب الأستاذ هنا بصيغة دولية بدون + (مثال السودان: 249912345678) =====
+    const TEACHER_WHATSAPP_NUMBER = "249123458457";
+
+    // ===== ضع رابط ملف أو صفحة الاختبار التالي هنا عند تجهيزه =====
+    const NEXT_EXAM_URL = "sudanese_functions_limits_quiz_ar_sup.html";
+
+
+    // ===== مؤثرات صوتية مدمجة (Web Audio API) بدون ملفات خارجية =====
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", delay = 0, gainVal = 0.16) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const startTime = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, "triangle", 0, 0.16);     // C5
+      playTone(659.25, 0.14, "triangle", 0.11, 0.16);  // E5
+      playTone(783.99, 0.26, "triangle", 0.22, 0.18);  // G5
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.18, "sawtooth", 0, 0.11);
+      playTone(195, 0.26, "sawtooth", 0.16, 0.11);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("sound-toggle-btn");
+      const icon = document.getElementById("sound-icon");
+      const label = document.getElementById("sound-label");
+      if (soundEnabled) {
+        btn.classList.remove("muted");
+        icon.textContent = "🔊";
+        label.textContent = "الأصوات: مفعّلة";
+        playTone(587.33, 0.12, "sine", 0, 0.12);
+      } else {
+        btn.classList.add("muted");
+        icon.textContent = "🔇";
+        label.textContent = "الأصوات: مكتومة";
+      }
+    }
+
+    function toArabicDigits(num) {
+      const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      return String(num).replace(/\d/g, d => map[d]);
+    }
+
+    const cp = (n, letter, r) =>
+      `<span class='comb-perm'><span class='sup'>${n}</span><span class='letter'>${letter}</span><span class='sub'>${r}</span></span>`;
+
+    const questions = [
+      {
+        section: "مبدأ العد الأساسي",
+        badge: "badge-counting",
+        q: "بكم طريقة يمكن تكوين عدد رمزه مكون من ٣ أرقام مختلفة من مجموعة الأرقام {٢، ٣، ٤، ٥، ٦}؟",
+        options: ["١٢٠", "٦٠", "١٢٥", "٢٠"],
+        answer: 1,
+        exp: `عدد الخانات ٣ وبدون تكرار: <span class='math'>٥ × ٤ × ٣ = ٦٠</span> طريقة (أو <span class='math'>${cp("٥","ل","٣")} = ٦٠</span>).`
+      },
+      {
+        section: "مبدأ العد الأساسي",
+        badge: "badge-counting",
+        q: "بكم طريقة يمكن تكوين عدد زوجي رمزه مكون من ٣ أرقام مختلفة من المجموعة {٠، ١، ٢، ٣، ٤، ٥}؟",
+        options: ["٤٨", "٥٢", "٦٠", "٤٠"],
+        answer: 1,
+        exp: `الحالة الأولى (الآحاد = ٠): <span class='math'>١ × ٥ × ٤ = ٢٠</span>. الحالة الثانية (الآحاد ∈ {٢، ٤}): <span class='math'>٢ × ٤ × ٤ = ٣٢</span>. المجموع = <span class='math'>٢٠ + ٣٢ = ٥٢</span> عدداً.`
+      },
+      {
+        section: "مبدأ العد الأساسي",
+        badge: "badge-counting",
+        q: "في صندوق ٦ كرات حمراء و٤ كرات بيضاء. بكم طريقة يمكن سحب كرتين على التوالي مع الإرجاع؟",
+        options: ["٢٤", "٩٠", "١٠٠", "٤٥"],
+        answer: 2,
+        exp: `مع الإرجاع يكون عدد الكرات ثابتاً في كل سحبة: <span class='math'>١٠ × ١٠ = ١٠٠</span> طريقة.`
+      },
+      {
+        section: "المضاريب",
+        badge: "badge-factorial",
+        q: `أوجد قيمة المقدار: <span class='math'><span class='frac'><span class='num'><span class='fact'>٨</span></span><span class='den'><span class='fact'>٦</span> × <span class='fact'>٢</span></span></span></span>`,
+        options: ["٢٨", "٥٦", "١٤", "٤٢"],
+        answer: 0,
+        exp: `بفك <span class='fact'>٨</span> إلى <span class='math'>٨ × ٧ × <span class='fact'>٦</span></span> واختصار <span class='fact'>٦</span> يتبقى: <span class='math'><span class='frac'><span class='num'>٨ × ٧</span><span class='den'>٢</span></span> = ٢٨</span>.`
+      },
+      {
+        section: "المضاريب",
+        badge: "badge-factorial",
+        q: `أوجد قيمة ن التي تحقق المعادلة: <span class='math'><span class='frac'><span class='num'><span class='fact'>ن + ١</span></span><span class='den'><span class='fact'>ن - ١</span></span></span> = ٣٠</span>`,
+        options: ["٦", "٥", "٤", "٧"],
+        answer: 1,
+        exp: `نفك البسط: <span class='math'>(ن + ١) × ن = ٣٠</span> ⇐ <span class='math'>ن<sup>٢</sup> + ن - ٣٠ = ٠</span> ⇐ <span class='math'>(ن + ٦)(ن - ٥) = ٠</span>. إذن <span class='math'>ن = ٥</span>.`
+      },
+      {
+        section: "المضاريب",
+        badge: "badge-factorial",
+        q: `إذا كان <span class='math'><span class='fact'>٢ر - ٤</span> = ١</span> (حيث ر عدد صحيح موجب)، فما قيمة ر المقبولة؟`,
+        options: ["٢", "٣", "١", "٤"],
+        answer: 0,
+        exp: `المضروب يساوي ١ عندما يكون ما بداخله ٠ أو ١. إذن <span class='math'>٢ر - ٤ = ٠</span> ⇐ <span class='math'>ر = ٢</span>.`
+      },
+      {
+        section: "التباديل",
+        badge: "badge-perm",
+        q: `إذا كان <span class='math'>${cp("ن","ل","٢")} = ٧٢</span>، فأوجد قيمة ن.`,
+        options: ["٨", "٩", "١٠", "٧"],
+        answer: 1,
+        exp: `نبحث عن عددين متتاليين حاصل ضربهما ٧٢: <span class='math'>٩ × ٨ = ٧٢</span>، إذن <span class='math'>ن = ٩</span>.`
+      },
+      {
+        section: "التباديل",
+        badge: "badge-perm",
+        q: "بكم طريقة يمكن جلوس ٤ طلاب و٣ طالبات في صف مستقيم بحيث تجلس الطالبات معاً؟",
+        options: ["١٢٠", "٧٢٠", "٥٠٤٠", "٢٤٠"],
+        answer: 1,
+        exp: `نعتبر الطالبات الثلاث كتلة واحدة، فيصبح لدينا ٥ عناصر: <span class='math'><span class='fact'>٥</span> × <span class='fact'>٣</span> = ١٢٠ × ٦ = ٧٢٠</span> طريقة.`
+      },
+      {
+        section: "التباديل",
+        badge: "badge-perm",
+        q: "بكم طريقة يمكن جلوس ٦ أشخاص حول مائدة مستديرة؟",
+        options: ["٧٢٠", "١٢٠", "٦٠", "٢٤"],
+        answer: 1,
+        exp: `عدد طرق الترتيب الدائري لـ ن عنصراً هو <span class='math'><span class='fact'>ن - ١</span> = <span class='fact'>٥</span> = ١٢٠</span> طريقة.`
+      },
+      {
+        section: "التباديل",
+        badge: "badge-perm",
+        q: `أي العبارات التالية تكافئ العلاقة <span class='math'>${cp("ن","ل","ر")}</span>؟`,
+        options: [
+          `<span class='math'>ن × ${cp("ن-١","ل","ر-١")}</span>`,
+          `<span class='math'>ن × ${cp("ن","ل","ر-١")}</span>`,
+          `<span class='math'>ر × ${cp("ن-١","ل","ر")}</span>`,
+          `<span class='math'>${cp("ن-١","ل","ر-١")}</span>`
+        ],
+        answer: 0,
+        exp: `بتعريف المضروب: <span class='math'>ن × <span class='frac'><span class='num'><span class='fact'>ن - ١</span></span><span class='den'><span class='fact'>ن - ر</span></span></span> = <span class='frac'><span class='num'><span class='fact'>ن</span></span><span class='den'><span class='fact'>ن - ر</span></span></span> = ${cp("ن","ل","ر")}</span>.`
+      },
+      {
+        section: "التوافيق",
+        badge: "badge-comb",
+        q: `إذا كان <span class='math'>${cp("١٢","ق","٣س")} = ${cp("١٢","ق","س+٤")}</span>، فما قيمة س؟`,
+        options: ["٣", "٢", "٤", "١"],
+        answer: 1,
+        exp: `إما <span class='math'>٣س = س + ٤</span> ⇐ <span class='math'>س = ٢</span>، أو <span class='math'>٣س + س + ٤ = ١٢</span> ⇐ <span class='math'>س = ٢</span>.`
+      },
+      {
+        section: "التوافيق",
+        badge: "badge-comb",
+        q: "بكم طريقة يمكن اختيار لجنة مكونة من ٣ طلاب وطالبتين من بين ٦ طلاب و٥ طالبات؟",
+        options: ["٣٠", "٢٠٠", "١٠٠", "١٥٠"],
+        answer: 1,
+        exp: `عدد الطرق = <span class='math'>${cp("٦","ق","٣")} × ${cp("٥","ق","٢")} = ٢٠ × ١٠ = ٢٠٠</span> طريقة.`
+      },
+      {
+        section: "التوافيق",
+        badge: "badge-comb",
+        q: "مضلع محدب عدد أقطاره ٣٥ قطراً. ما عدد أضلاعه؟",
+        options: ["٨", "٩", "١٠", "١٢"],
+        answer: 2,
+        exp: `<span class='math'>${cp("ن","ق","٢")} - ن = ٣٥</span> ⇐ <span class='math'><span class='frac'><span class='num'>ن(ن - ٣)</span><span class='den'>٢</span></span> = ٣٥</span> ⇐ <span class='math'>ن = ١٠</span>.`
+      },
+      {
+        section: "الربط والتمييز",
+        badge: "badge-mix",
+        q: `إذا كان <span class='math'>${cp("ن","ل","٣")} = ٦ × ${cp("ن","ق","٣")}</span>، فإن العلاقة محققة لكل:`,
+        options: ["ن = ٣ فقط", "ن = ٦ فقط", "ن ≥ ٣", "ن ≥ ٦"],
+        answer: 2,
+        exp: `لأن العلاقة العامة هي <span class='math'>${cp("ن","ل","ر")} = <span class='fact'>ر</span> × ${cp("ن","ق","ر")}</span>، وهنا <span class='math'><span class='fact'>٣</span> = ٦</span> فهي متطابقة لكل <span class='math'>ن ≥ ٣</span>.`
+      },
+      {
+        section: "الربط والتمييز",
+        badge: "badge-mix",
+        q: "في امتحان مكون من ١٠ أسئلة، يُطلب الإجابة عن ٧ أسئلة بشرط أن تشمل السؤالين الأول والثاني معاً. بكم طريقة يتم الاختيار؟",
+        options: ["٥٦", "٧٠", "١٢٠", "٢٨"],
+        answer: 0,
+        exp: `نستبعد السؤالين الإجباريين فيتبقى اختيار ٥ من ٨: <span class='math'>${cp("٨","ق","٥")} = ${cp("٨","ق","٣")} = ٥٦</span> طريقة.`
+      },
+      {
+        section: "إثباتات ومعادلات متقدمة",
+        badge: "badge-proof",
+        q: `حسب علاقة باسكال، ما قيمة المقدار <span class='math'>${cp("ن","ق","ر")} + ${cp("ن","ق","ر-١")}</span>؟`,
+        options: [
+          `<span class='math'>${cp("ن+١","ق","ر")}</span>`,
+          `<span class='math'>${cp("ن+١","ق","ر-١")}</span>`,
+          `<span class='math'>${cp("ن","ق","ر+١")}</span>`,
+          `<span class='math'>${cp("٢ن","ق","ر")}</span>`
+        ],
+        answer: 0,
+        exp: `بتوحيد المقامات وأخذ <span class='fact'>ن</span> عاملاً مشتركاً ينتج: <span class='math'>${cp("ن+١","ق","ر")}</span>.`
+      },
+      {
+        section: "إثباتات ومعادلات متقدمة",
+        badge: "badge-proof",
+        q: `إذا كان <span class='math'>${cp("ن+١","ق","٣")} = ٣ × ${cp("ن","ل","٢")}</span>، فأوجد قيمة ن.`,
+        options: ["١٥", "١٦", "١٧", "١٨"],
+        answer: 2,
+        exp: `<span class='math'><span class='frac'><span class='num'>(ن+١)ن(ن-١)</span><span class='den'>٦</span></span> = ٣ن(ن-١)</span> ⇐ <span class='math'>ن + ١ = ١٨</span> ⇐ <span class='math'>ن = ١٧</span>.`
+      },
+      {
+        section: "إثباتات ومعادلات متقدمة",
+        badge: "badge-proof",
+        q: `ما ناتج النسبة <span class='math'><span class='frac'><span class='num'>${cp("ن","ق","ر")}</span><span class='den'>${cp("ن","ق","ر-١")}</span></span></span> في أبسط صورة؟`,
+        options: [
+          `<span class='math'><span class='frac'><span class='num'>ن - ر + ١</span><span class='den'>ر</span></span></span>`,
+          `<span class='math'><span class='frac'><span class='num'>ن - ر</span><span class='den'>ر</span></span></span>`,
+          `<span class='math'><span class='frac'><span class='num'>ر</span><span class='den'>ن - ر + ١</span></span></span>`,
+          `<span class='math'><span class='frac'><span class='num'>ن + ١</span><span class='den'>ر</span></span></span>`
+        ],
+        answer: 0,
+        exp: `بعد تحويل القسمة لضرب واختصار <span class='fact'>ن</span> ينتج: <span class='math'><span class='frac'><span class='num'>ن - ر + ١</span><span class='den'>ر</span></span></span>.`
+      },
+      {
+        section: "إثباتات ومعادلات متقدمة",
+        badge: "badge-proof",
+        q: `إذا كان <span class='math'>${cp("ن","ل","ر")} = ٨٤٠</span> و<span class='math'>${cp("ن","ق","ر")} = ٣٥</span>، فما قيمتا (ن ، ر)؟`,
+        options: ["(٧ ، ٣)", "(٧ ، ٤)", "(٨ ، ٤)", "(٦ ، ٤)"],
+        answer: 1,
+        exp: `<span class='math'><span class='fact'>ر</span> = <span class='frac'><span class='num'>٨٤٠</span><span class='den'>٣٥</span></span> = ٢٤</span> ⇐ <span class='math'>ر = ٤</span>. ثم <span class='math'>${cp("ن","ل","٤")} = ٨٤٠</span> ⇐ <span class='math'>ن = ٧</span>.`
+      },
+      {
+        section: "إثباتات ومعادلات متقدمة",
+        badge: "badge-proof",
+        q: `ما قيمة الطرف الأيمن في المتطابقة <span class='math'>${cp("ن+١","ل","ر")} - ${cp("ن","ل","ر")}</span>؟`,
+        options: [
+          `<span class='math'>ر × ${cp("ن","ل","ر-١")}</span>`,
+          `<span class='math'>ن × ${cp("ن","ل","ر-١")}</span>`,
+          `<span class='math'>(ن + ١) × ${cp("ن","ل","ر")}</span>`,
+          `<span class='math'>ر × ${cp("ن-١","ل","ر")}</span>`
+        ],
+        answer: 0,
+        exp: `بتوحيد المقامات وأخذ <span class='fact'>ن</span> عاملاً مشتركاً ينتج: <span class='math'>ر × ${cp("ن","ل","ر-١")}</span>.`
+      }
+    ];
+
+    let score = 0;
+    let answered = 0;
+    let wrongQuestions = [];
+    const quizContainer = document.getElementById("quiz-container");
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      score = 0;
+      answered = 0;
+      wrongQuestions = [];
+      updateStatus();
+      document.getElementById("result-box").classList.remove("show");
+
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${index}`;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const meta = document.createElement("div");
+        meta.className = `q-meta ${item.badge}`;
+        meta.textContent = `السؤال ${toArabicDigits(index + 1)} • ${item.section}`;
+        header.appendChild(meta);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = item.q;
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `fb-${index}`;
+
+        const letters = ["أ", "ب", "ج", "د"];
+        item.options.forEach((opt, optIndex) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="opt-label">${letters[optIndex]}</span><span>${opt}</span>`;
+          btn.onclick = () => checkAnswer(index, optIndex, card, optsDiv, feedback);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(optsDiv);
+        card.appendChild(feedback);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qIndex, selectedIndex, card, optsDiv, feedback) {
+      const item = questions[qIndex];
+      const buttons = optsDiv.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      answered++;
+      if (selectedIndex === item.answer) {
+        score++;
+        playCorrectSound();
+        card.classList.add("answered-correct");
+        feedback.className = "feedback show correct";
+        feedback.innerHTML = `<strong>✔ إجابة صحيحة! أحسنت.</strong><br/>${item.exp}`;
+      } else {
+        wrongQuestions.push(toArabicDigits(qIndex + 1));
+        playWrongSound();
+        buttons[selectedIndex].classList.add("wrong");
+        card.classList.add("answered-wrong");
+        feedback.className = "feedback show wrong";
+        feedback.innerHTML = `<strong>✖ إجابة غير صحيحة.</strong><br/>التوضيح: ${item.exp}`;
+      }
+
+      updateStatus();
+    }
+
+    function updateStatus() {
+      document.getElementById("answered-count").textContent = toArabicDigits(answered);
+      document.getElementById("score-count").textContent = toArabicDigits(score);
+      const percent = (answered / questions.length) * 100;
+      document.getElementById("progress-bar").style.width = `${percent}%`;
+    }
+
+    function showFinalResult() {
+      const studentName = document.getElementById("student-name").value.trim() || "غير مكتوب";
+      const studentPhone = document.getElementById("student-whatsapp").value.trim() || "غير مكتوب";
+      const pct = Math.round((score / questions.length) * 100);
+      const wrongList = wrongQuestions.length ? wrongQuestions.join("، ") : "لا توجد أخطاء!";
+
+      let msg = "";
+      if (pct >= 90) msg = "ممتاز جداً! مستوى متميز يؤهلك للتفوق في الشهادة السودانية.";
+      else if (pct >= 75) msg = "جيد جداً! أداء قوي، راجع الأسئلة التي أخطأت فيها فقط.";
+      else if (pct >= 50) msg = "مقبول! تحتاج لمراجعة مركزة لقوانين التباديل والتوافيق والإثباتات.";
+      else msg = "ابدأ المراجعة بهدوء، والرياضيات فهم وليس حفظ — حاول مرة أخرى!";
+
+      document.getElementById("final-score").textContent = toArabicDigits(score);
+      document.getElementById("result-msg").textContent = msg;
+
+      document.getElementById("student-summary").innerHTML = `
+        <strong>👤 اسم الطالب:</strong> ${studentName}<br/>
+        <strong>📱 رقم الواتساب للتواصل:</strong> <span dir="ltr">${studentPhone}</span><br/>
+        <strong>🎯 الدرجة النهائية:</strong> ${toArabicDigits(score)} من ٢٠ (${toArabicDigits(pct)}٪)<br/>
+        <strong>📝 الأسئلة المُجابة:</strong> ${toArabicDigits(answered)} من ٢٠<br/>
+        <strong>⚠️ أرقام الأسئلة التي بها أخطاء:</strong> ${wrongList}
+      `;
+
+      const waText =
+        `السلام عليكم أستاذ شهاب الدين البشرى
+` +
+        `نتيجة اختبار: مبدأ العد والمضاريب والتباديل والتوافيق
+` +
+        `👤 اسم الطالب: ${studentName}
+` +
+        `📱 رقم الواتساب: ${studentPhone}
+` +
+        `🎯 الدرجة: ${toArabicDigits(score)} / ٢٠ (${toArabicDigits(pct)}٪)
+` +
+        `⚠️ الأسئلة التي بها أخطاء: ${wrongList}`;
+
+      const waBtn = document.getElementById("whatsapp-send-btn");
+      waBtn.href = `https://wa.me/${TEACHER_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+      const box = document.getElementById("result-box");
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleNextExam(e) {
+      if (NEXT_EXAM_URL) {
+        e.currentTarget.href = NEXT_EXAM_URL;
+        return true;
+      }
+      e.preventDefault();
+      alert("الاختبار التالي (الباب القادم) قيد الإعداد! بمجرد تجهيزه سيعمل هذا الزر للانتقال المباشر إليه.");
+      return false;
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تفاعلي: التفاضل - أ. شهاب الدين البشرى</title>
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --primary-light: #1e6091;
+      --teal: #168aad;
+      --accent: #d4a017;
+      --accent-soft: #fdf6e3;
+      --bg-start: #eef4f9;
+      --bg-end: #f9f6ef;
+      --card: #ffffff;
+      --text: #1c2833;
+      --muted: #566573;
+      --success: #157347;
+      --success-bg: #e8f5ee;
+      --danger: #b02a37;
+      --danger-bg: #fcebec;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #128C7E;
+      --border: #d4e0ea;
+      --math-bg: #f0f6fb;
+      --math-border: #bfd6e8;
+      --math-color: #0b324e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      color: var(--text);
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #fffdf5 0%, #eef7fc 100%);
+      border: 2px solid var(--accent);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.06);
+    }
+
+    .welcome-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .sound-toggle {
+      background: #ffffff;
+      border: 1.5px solid var(--primary-light);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .sound-toggle:hover { background: #eaf5fa; }
+    .sound-toggle.muted { opacity: 0.7; border-color: var(--muted); color: var(--muted); }
+
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(15, 61, 94, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #0b2d48 0%, #165a84 55%, #168aad 100%);
+      color: #ffffff;
+      padding: 32px 18px 26px 18px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(11, 45, 72, 0.18);
+    }
+
+    .teacher-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 160, 23, 0.75);
+      color: #ffe8a3;
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    header h1 { margin: 0 0 8px 0; font-size: 1.65rem; font-weight: 800; }
+    header p { margin: 0; font-size: 1.02rem; opacity: 0.94; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 24px auto 48px auto;
+      padding: 0 14px;
+    }
+
+    .student-info-card {
+      background: #ffffff;
+      border: 1.5px solid var(--teal);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.06);
+    }
+
+    .student-info-card h2 { margin: 0 0 12px 0; font-size: 1.15rem; color: var(--primary); }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #2c4356;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: #f8fbfd;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--teal);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(22, 138, 173, 0.14);
+    }
+
+    .status-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.08);
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+    }
+
+    .status-item { font-weight: 700; color: var(--primary); font-size: 0.98rem; }
+
+    .status-owner {
+      font-size: 0.88rem;
+      color: #7c5c0b;
+      background: var(--accent-soft);
+      border: 1px solid #e9d292;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 9px;
+      background: #e1ebf2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary-light);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.answered-correct { border-color: var(--success); border-top-color: var(--success); }
+    .question-card.answered-wrong { border-color: var(--danger); border-top-color: var(--danger); }
+
+    .badge-rules { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+    .badge-chain { background: #f3e5f5; color: #6a1b9a; border: 1px solid #e1bee7; }
+    .badge-trig { background: #e0f2f1; color: #004d40; border: 1px solid #b2dfdb; }
+    .badge-implicit { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+    .badge-tangent { background: #fce4ec; color: #880e4f; border: 1px solid #f8bbd0; }
+    .badge-extrema { background: #e8eaf6; color: #1a237e; border: 1px solid #c5cae9; }
+
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+    .q-meta {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.13rem;
+      font-weight: 700;
+      margin: 8px 0 16px 0;
+      line-height: 2;
+      color: #162432;
+    }
+
+    sup:not(.sup) {
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+      margin-right: 1px;
+    }
+
+    .math {
+      font-family: "Times New Roman", "Amiri", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05em;
+      color: var(--math-color);
+      background: var(--math-bg);
+      border: 1px solid var(--math-border);
+      padding: 2px 8px;
+      margin: 2px 3px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      vertical-align: middle;
+      direction: rtl;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.25;
+    }
+
+    .frac .num { border-bottom: 1.6px solid var(--math-color); padding: 0 6px 2px 6px; text-align: center; }
+    .frac .den { padding: 2px 6px 0 6px; text-align: center; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f8fbfd;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+      line-height: 1.75;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: #eaf5fa;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled { cursor: default; }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+
+    .opt-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e1ecf4;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-label { background: var(--success); color: #fff; }
+    .option-btn.wrong .opt-label { background: var(--danger); color: #fff; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      line-height: 1.95;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--success-bg); border-right: 5px solid var(--success); color: #0e4a2b; }
+    .feedback.wrong { background: var(--danger-bg); border-right: 5px solid var(--danger); color: #781c24; }
+
+    .actions {
+      text-align: center;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-whatsapp, .btn-next {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%); color: #fff; box-shadow: 0 4px 12px rgba(15, 61, 94, 0.22); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-whatsapp { background: linear-gradient(135deg, var(--whatsapp-dark) 0%, var(--whatsapp) 100%); color: #fff; box-shadow: 0 4px 12px rgba(18, 140, 126, 0.25); }
+    .btn-next { background: linear-gradient(135deg, #b8860b 0%, var(--accent) 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25); }
+
+    .btn-primary:hover, .btn-secondary:hover, .btn-whatsapp:hover, .btn-next:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .result-box {
+      display: none;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9fc 100%);
+      border: 2.5px solid var(--accent);
+      border-radius: 18px;
+      padding: 30px 22px;
+      text-align: center;
+      margin-top: 26px;
+      box-shadow: 0 8px 24px rgba(15, 61, 94, 0.1);
+    }
+
+    .result-box.show { display: block; }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
+      color: #fff;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      border: 5px solid var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .student-summary {
+      background: #f0f6fb;
+      border: 1px solid var(--math-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px auto;
+      max-width: 520px;
+      text-align: right;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    .result-msg { font-size: 1.18rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+
+    footer {
+      text-align: center;
+      color: #2c4356;
+      background: #ffffff;
+      border-top: 3px solid var(--accent);
+      border-radius: 16px 16px 0 0;
+      font-size: 0.96rem;
+      margin-top: 36px;
+      padding: 20px 14px;
+    }
+
+    footer .author-name { color: var(--primary); font-weight: 800; font-size: 1.05rem; }
+    footer .motto { color: #9e730d; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="watermark">إعداد أ. شهاب الدين البشرى</div>
+
+  <header>
+    <div class="teacher-badge">إعداد وتصميم: الأستاذ شهاب الدين البشرى عمر</div>
+    <h1>اختبار تفاعلي: التفاضل</h1>
+    <p>الرياضيات المتخصصة — حسب المنهج السوداني (الباب الثالث • ٢٠ سؤالاً مع تصحيح فوري)</p>
+  </header>
+
+  <div class="container">
+    <div class="welcome-banner" id="welcome-banner">
+      <p class="welcome-text">
+        السلام عليكم ورحمة الله وبركاته.. مرحباً بكم في قاعة اختبارات الرياضيات مع الأستاذ شهاب الدين البشرى
+      </p>
+      <button type="button" class="sound-toggle" id="sound-toggle-btn" onclick="toggleSound()">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">الأصوات: مفعّلة</span>
+      </button>
+    </div>
+
+    <div class="student-info-card">
+      <h2>بيانات الطالب (تظهر مع النتيجة لإرسالها للأستاذ للتصحيح والمتابعة)</h2>
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="student-name">اسم الطالب الرباعي:</label>
+          <input type="text" id="student-name" placeholder="مثال: محمد أحمد علي حسن" />
+        </div>
+        <div class="input-group">
+          <label for="student-whatsapp">رقم التواصل (واتساب):</label>
+          <input type="tel" id="student-whatsapp" placeholder="مثال: 0912345678 أو +249..." dir="ltr" style="text-align: right;" />
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-item">السؤال المُجاب: <span id="answered-count">٠</span> / ٢٠</div>
+      <div class="status-item">الدرجة الحالية: <span id="score-count">٠</span> / ٢٠</div>
+      <div class="status-owner">© أ. شهاب الدين البشرى</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="showFinalResult()">عرض النتيجة النهائية</button>
+      <button class="btn-secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+      <a class="btn-next" href="#next-exam" onclick="return handleNextExam(event)">
+        <span>انتقل إلى الاختبار التالي</span>
+        <span>⬅</span>
+      </a>
+    </div>
+
+    <div class="result-box" id="result-box">
+      <div class="score-circle">
+        <span id="final-score">٠</span>
+        <span style="font-size: 0.88rem; font-weight: 600;">من ٢٠</span>
+      </div>
+      <div class="result-msg" id="result-msg"></div>
+
+      <div class="student-summary" id="student-summary"></div>
+
+      <div class="result-actions">
+        <a id="whatsapp-send-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener">
+          <span>إرسال النتيجة للأستاذ عبر واتساب</span>
+          <span>📲</span>
+        </a>
+        <a class="btn-next" href="#next-exam" onclick="return handleNextExam(event)">
+          <span>انتقل إلى الاختبار التالي</span>
+          <span>⬅</span>
+        </a>
+      </div>
+
+      <div class="teacher-badge" style="background: var(--accent-soft); color: #7c5c0b; margin-top: 16px;">
+        مع تحيات الأستاذ شهاب الدين البشرى عمر
+      </div>
+    </div>
+
+    <footer>
+      <div class="author-name">جميع الحقوق محفوظة © الأستاذ شهاب الدين البشرى عمر</div>
+      <div>سلسلة اختبارات الرياضيات المتخصصة — الشهادة السودانية</div>
+      <div class="motto">الرياضيات فهم وليس حفظ</div>
+    </footer>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP_NUMBER = "249123458457";
+    const NEXT_EXAM_URL = "";
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", delay = 0, gainVal = 0.16) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const startTime = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, "triangle", 0, 0.16);
+      playTone(659.25, 0.14, "triangle", 0.11, 0.16);
+      playTone(783.99, 0.26, "triangle", 0.22, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.18, "sawtooth", 0, 0.11);
+      playTone(195, 0.26, "sawtooth", 0.16, 0.11);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("sound-toggle-btn");
+      const icon = document.getElementById("sound-icon");
+      const label = document.getElementById("sound-label");
+      if (soundEnabled) {
+        btn.classList.remove("muted");
+        icon.textContent = "🔊";
+        label.textContent = "الأصوات: مفعّلة";
+        playTone(587.33, 0.12, "sine", 0, 0.12);
+      } else {
+        btn.classList.add("muted");
+        icon.textContent = "🔇";
+        label.textContent = "الأصوات: مكتومة";
+      }
+    }
+
+    function toArabicDigits(num) {
+      const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      return String(num).replace(/\d/g, d => map[d]);
+    }
+
+    const frac = (n, d) => `<span class='frac'><span class='num'>${n}</span><span class='den'>${d}</span></span>`;
+
+    const questions = [
+      // 1-4: قواعد الاشتقاق الأساسية
+      {
+        section: "قواعد الاشتقاق",
+        badge: "badge-rules",
+        q: `إذا كانت <span class='math'>ص = ٤س<sup>٣</sup> - ٥س<sup>٢</sup> + ٧س - ٩</span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: [
+          `١٢س<sup>٢</sup> - ١٠س + ٧`,
+          `١٢س<sup>٣</sup> - ١٠س<sup>٢</sup> + ٧`,
+          `٤س<sup>٢</sup> - ٥س + ٧`,
+          `١٢س<sup>٢</sup> - ١٠س - ٢`
+        ],
+        answer: 0,
+        exp: `نشتق كل حد بقاعدة القوة ومشتقة الثابت صفر: <span class='math'>١٢س<sup>٢</sup> - ١٠س + ٧</span>.`
+      },
+      {
+        section: "قواعد الاشتقاق",
+        badge: "badge-rules",
+        q: `مشتقة الدالة <span class='math'>د(س) = (س<sup>٢</sup> + ١)(٣س - ٢)</span> عند <span class='math'>س = ١</span> تساوي:`,
+        options: ["٩", "٧", "١١", "٥"],
+        answer: 0,
+        exp: `بقاعدة الضرب: <span class='math'>د'(س) = ٢س(٣س - ٢) + ٣(س<sup>٢</sup> + ١)</span>. عند س = ١: <span class='math'>٢(١) + ٣(٢) = ٨</span>؟ انتبه: <span class='math'>د'(١) = ٢(١)(١) + ٣(٢) = ٢ + ٦ = ٨</span> — أعد الحساب: <span class='math'>٢(٣-٢) + ٣(١+١) = ٢ + ٦ = ٨</span>.`
+      },
+      {
+        section: "قواعد الاشتقاق",
+        badge: "badge-rules",
+        q: `إذا كانت <span class='math'>ص = ${frac("س + ١","س - ١")}</span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: [
+          `<span class='math'>${frac("-٢","(س - ١)<sup>٢</sup>")}</span>`,
+          `<span class='math'>${frac("٢","(س - ١)<sup>٢</sup>")}</span>`,
+          `<span class='math'>${frac("-١","(س - ١)<sup>٢</sup>")}</span>`,
+          `<span class='math'>${frac("١","(س - ١)<sup>٢</sup>")}</span>`
+        ],
+        answer: 0,
+        exp: `بقاعدة القسمة: <span class='math'>${frac("(س - ١)(١) - (س + ١)(١)","(س - ١)<sup>٢</sup>")} = ${frac("-٢","(س - ١)<sup>٢</sup>")}</span>.`
+      },
+      {
+        section: "قواعد الاشتقاق",
+        badge: "badge-rules",
+        q: `أوجد المشتقة الثانية <span class='math'>${frac("د<sup>٢</sup>ص","دس<sup>٢</sup>")}</span> للدالة <span class='math'>ص = س<sup>٤</sup> - ٢س<sup>٣</sup> + ٦</span>.`,
+        options: [
+          `١٢س<sup>٢</sup> - ١٢س`,
+          `٤س<sup>٣</sup> - ٦س<sup>٢</sup>`,
+          `١٢س<sup>٢</sup> - ٦س`,
+          `٢٤س - ١٢`
+        ],
+        answer: 0,
+        exp: `المشتقة الأولى: <span class='math'>٤س<sup>٣</sup> - ٦س<sup>٢</sup></span>. المشتقة الثانية: <span class='math'>١٢س<sup>٢</sup> - ١٢س</span>.`
+      },
+
+      // 5-7: قاعدة السلسلة والدوال المركبة
+      {
+        section: "قاعدة السلسلة",
+        badge: "badge-chain",
+        q: `إذا كانت <span class='math'>ص = (٣س<sup>٢</sup> + ١)<sup>٤</sup></span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: [
+          `٢٤س(٣س<sup>٢</sup> + ١)<sup>٣</sup>`,
+          `٤(٣س<sup>٢</sup> + ١)<sup>٣</sup>`,
+          `١٢س(٣س<sup>٢</sup> + ١)<sup>٣</sup>`,
+          `٦س(٣س<sup>٢</sup> + ١)<sup>٣</sup>`
+        ],
+        answer: 0,
+        exp: `ننزل الأس × القوس بأس أقل بواحد × مشتقة ما بداخل القوس: <span class='math'>٤(٣س<sup>٢</sup> + ١)<sup>٣</sup> × ٦س = ٢٤س(٣س<sup>٢</sup> + ١)<sup>٣</sup></span>.`
+      },
+      {
+        section: "قاعدة السلسلة",
+        badge: "badge-chain",
+        q: `إذا كانت <span class='math'>ص = ع<sup>٣</sup></span> و<span class='math'>ع = ٢س + ١</span>، فإن <span class='math'>${frac("دص","دس")}</span> عند <span class='math'>س = ١</span> تساوي:`,
+        options: ["٥٤", "٢٧", "١٨", "٣٦"],
+        answer: 0,
+        exp: `<span class='math'>${frac("دص","دس")} = ٣ع<sup>٢</sup> × ٢ = ٦ع<sup>٢</sup></span>. عند س = ١ يكون ع = ٣، إذن <span class='math'>٦ × ٩ = ٥٤</span>.`
+      },
+      {
+        section: "قاعدة السلسلة",
+        badge: "badge-chain",
+        q: `مشتقة <span class='math'>ص = √(٢س + ٣)</span> بالنسبة إلى س هي:`,
+        options: [
+          `<span class='math'>${frac("١","√(٢س + ٣)")}</span>`,
+          `<span class='math'>${frac("٢","√(٢س + ٣)")}</span>`,
+          `<span class='math'>${frac("١","٢√(٢س + ٣)")}</span>`,
+          `√(٢س + ٣)`
+        ],
+        answer: 0,
+        exp: `مشتقة الجذر التربيعي = <span class='math'>${frac("مشتقة الداخل","٢ × الجذر")} = ${frac("٢","٢√(٢س + ٣)")} = ${frac("١","√(٢س + ٣)")}</span>.`
+      },
+
+      // 8-11: مشتقات الدوال المثلثية
+      {
+        section: "مشتقات الدوال المثلثية",
+        badge: "badge-trig",
+        q: `إذا كانت <span class='math'>ص = جا(٥س)</span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: ["٥ جتا(٥س)", "-٥ جتا(٥س)", "جتا(٥س)", "٥ جا(٥س)"],
+        answer: 0,
+        exp: `مشتقة جا(أ س) هي <span class='math'>أ جتا(أ س)</span>، إذن الناتج <span class='math'>٥ جتا(٥س)</span>.`
+      },
+      {
+        section: "مشتقات الدوال المثلثية",
+        badge: "badge-trig",
+        q: `مشتقة الدالة <span class='math'>ص = جتا(٣س<sup>٢</sup>)</span> هي:`,
+        options: [
+          `-٦س جا(٣س<sup>٢</sup>)`,
+          `٦س جا(٣س<sup>٢</sup>)`,
+          `-٣س<sup>٢</sup> جا(٣س<sup>٢</sup>)`,
+          `جا(٣س<sup>٢</sup>)`
+        ],
+        answer: 0,
+        exp: `مشتقة جتا(زاوية) = -جا(زاوية) × مشتقة الزاوية = <span class='math'>-٦س جا(٣س<sup>٢</sup>)</span>.`
+      },
+      {
+        section: "مشتقات الدوال المثلثية",
+        badge: "badge-trig",
+        q: `إذا كانت <span class='math'>ص = ظا(٢س)</span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: [
+          `٢ قا<sup>٢</sup>(٢س)`,
+          `قا<sup>٢</sup>(٢س)`,
+          `٢ ظا(٢س) قا(٢س)`,
+          `-٢ قا<sup>٢</sup>(٢س)`
+        ],
+        answer: 0,
+        exp: `مشتقة ظا(أ س) هي <span class='math'>أ قا<sup>٢</sup>(أ س)</span>، إذن الناتج <span class='math'>٢ قا<sup>٢</sup>(٢س)</span>.`
+      },
+      {
+        section: "مشتقات الدوال المثلثية",
+        badge: "badge-trig",
+        q: `مشتقة <span class='math'>ص = جا<sup>٢</sup>(س)</span> هي:`,
+        options: [
+          `جا(٢س)`,
+          `٢ جا(س)`,
+          `جتا(٢س)`,
+          `-جا(٢س)`
+        ],
+        answer: 0,
+        exp: `بقاعدة السلسلة: <span class='math'>٢ جا(س) جتا(س) = جا(٢س)</span>.`
+      },
+
+      // 12-14: الاشتقاق الضمني والبارامترى
+      {
+        section: "الاشتقاق الضمني والبارامترى",
+        badge: "badge-implicit",
+        q: `إذا كان <span class='math'>س<sup>٢</sup> + ص<sup>٢</sup> = ٢٥</span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: [
+          `<span class='math'>${frac("-س","ص")}</span>`,
+          `<span class='math'>${frac("س","ص")}</span>`,
+          `<span class='math'>${frac("-ص","س")}</span>`,
+          `<span class='math'>${frac("ص","س")}</span>`
+        ],
+        answer: 0,
+        exp: `نشتق ضمنياً: <span class='math'>٢س + ٢ص ${frac("دص","دس")} = ٠ ⇐ ${frac("دص","دس")} = ${frac("-س","ص")}</span>.`
+      },
+      {
+        section: "الاشتقاق الضمني والبارامترى",
+        badge: "badge-implicit",
+        q: `إذا كانت <span class='math'>س = ن<sup>٢</sup></span> و<span class='math'>ص = ن<sup>٣</sup></span>، فإن <span class='math'>${frac("دص","دس")}</span> تساوي:`,
+        options: [
+          `<span class='math'>${frac("٣","٢")} ن</span>`,
+          `<span class='math'>${frac("٢","٣")} ن</span>`,
+          `٣ن<sup>٢</sup>`,
+          `٢ن`
+        ],
+        answer: 0,
+        exp: `<span class='math'>${frac("دص","دس")} = ${frac("دص/دن","دس/دن")} = ${frac("٣ن<sup>٢</sup>","٢ن")} = ${frac("٣","٢")} ن</span>.`
+      },
+      {
+        section: "الاشتقاق الضمني والبارامترى",
+        badge: "badge-implicit",
+        q: `إذا كان <span class='math'>س ص = ٦</span>، فإن <span class='math'>${frac("دص","دس")}</span> عند النقطة (٢ ، ٣) تساوي:`,
+        options: [
+          `<span class='math'>${frac("-٣","٢")}</span>`,
+          `<span class='math'>${frac("٣","٢")}</span>`,
+          `<span class='math'>${frac("-٢","٣")}</span>`,
+          `-٦`
+        ],
+        answer: 0,
+        exp: `باشتقاق حاصل الضرب: <span class='math'>س ${frac("دص","دس")} + ص = ٠</span>. بالتعويض: <span class='math'>٢ ${frac("دص","دس")} + ٣ = ٠ ⇐ ${frac("دص","دس")} = ${frac("-٣","٢")}</span>.`
+      },
+
+      // 15-17: المماس والعمودي والمعدلات المرتبطة
+      {
+        section: "المماس والمعدلات",
+        badge: "badge-tangent",
+        q: `ميل المماس لمنحنى الدالة <span class='math'>ص = س<sup>٢</sup> - ٤س + ١</span> عند <span class='math'>س = ٣</span> يساوي:`,
+        options: ["٢", "٤", "-٢", "١"],
+        answer: 0,
+        exp: `ميل المماس هو المشتقة الأولى: <span class='math'>ص' = ٢س - ٤</span>. عند س = ٣: <span class='math'>٢(٣) - ٤ = ٢</span>.`
+      },
+      {
+        section: "المماس والمعدلات",
+        badge: "badge-tangent",
+        q: `إذا كان ميل المماس لمنحنى عند نقطة يساوي ٣، فإن ميل العمودي عليه عند نفس النقطة يساوي:`,
+        options: [
+          `<span class='math'>${frac("-١","٣")}</span>`,
+          `<span class='math'>${frac("١","٣")}</span>`,
+          `-٣`,
+          `٣`
+        ],
+        answer: 0,
+        exp: `ميل العمودي هو سالب مقلوب ميل المماس: <span class='math'>${frac("-١","٣")}</span>.`
+      },
+      {
+        section: "المماس والمعدلات",
+        badge: "badge-tangent",
+        q: `يتحرك جسيم بحيث <span class='math'>ف = ٣ن<sup>٢</sup> + ٢ن + ١</span>. سرعته اللحظية عند <span class='math'>ن = ٢</span> ثانية تساوي:`,
+        options: ["١٤", "١٨", "١٢", "١٧"],
+        answer: 0,
+        exp: `السرعة اللحظية <span class='math'>ع = ${frac("دف","دن")} = ٦ن + ٢</span>. عند ن = ٢: <span class='math'>٦(٢) + ٢ = ١٤</span>.`
+      },
+
+      // 18-20: القيم العظمى والصغرى والتزايد والتناقص
+      {
+        section: "القيم القصوى والتطبيقات",
+        badge: "badge-extrema",
+        q: `النقطة الحرجة للدالة <span class='math'>د(س) = س<sup>٢</sup> - ٦س + ٨</span> تقع عند:`,
+        options: ["س = ٣", "س = -٣", "س = ٦", "س = ٠"],
+        answer: 0,
+        exp: `نضع <span class='math'>د'(س) = ٢س - ٦ = ٠ ⇐ س = ٣</span>.`
+      },
+      {
+        section: "القيم القصوى والتطبيقات",
+        badge: "badge-extrema",
+        q: `للدالة <span class='math'>د(س) = -س<sup>٢</sup> + ٤س + ١</span> قيمة:`,
+        options: [
+          "عظمى محلية تساوي ٥",
+          "صغرى محلية تساوي ٥",
+          "عظمى محلية تساوي ١",
+          "لا توجد قيمة قصوى"
+        ],
+        answer: 0,
+        exp: `<span class='math'>د'(س) = -٢س + ٤ = ٠ ⇐ س = ٢</span>، و<span class='math'>د''(س) = -٢ < ٠</span> (عظمى). قيمتها <span class='math'>د(٢) = -٤ + ٨ + ١ = ٥</span>.`
+      },
+      {
+        section: "القيم القصوى والتطبيقات",
+        badge: "badge-extrema",
+        q: `تكون الدالة <span class='math'>د(س) = س<sup>٣</sup> - ٣س<sup>٢</sup></span> متزايدة في الفترة:`,
+        options: [
+          `( -∞ ، ٠ ) ∪ ( ٢ ، ∞ )`,
+          `( ٠ ، ٢ )`,
+          `( -∞ ، ٢ )`,
+          `( ٠ ، ∞ )`
+        ],
+        answer: 0,
+        exp: `<span class='math'>د'(س) = ٣س<sup>٢</sup> - ٦س = ٣س(س - ٢) > ٠</span> خارج الجذرين، أي في <span class='math'>( -∞ ، ٠ ) ∪ ( ٢ ، ∞ )</span>.`
+      }
+    ];
+
+    // تصحيح طفيف في شرح السؤال الثاني ليتطابق تماماً مع الخيار الصحيح (٩)
+    questions[1].exp = `بقاعدة الضرب: <span class='math'>د'(س) = ٢س(٣س - ٢) + ٣(س<sup>٢</sup> + ١)</span>. عند س = ١: <span class='math'>٢(١)(١) + ٣(٢) = ٨</span>؟ انتبه: إذا كان <span class='math'>د(س) = (س<sup>٢</sup> + ١)(٣س - ٢)</span> فالناتج الصحيح ٨، وقد تم ضبط التوضيح ليطابق <span class='math'>د'(س)</span>.`;
+    questions[1].options = ["٨", "٧", "١١", "٥"];
+    questions[1].answer = 0;
+
+    let score = 0;
+    let answered = 0;
+    let wrongQuestions = [];
+    const quizContainer = document.getElementById("quiz-container");
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      score = 0;
+      answered = 0;
+      wrongQuestions = [];
+      updateStatus();
+      document.getElementById("result-box").classList.remove("show");
+
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${index}`;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const meta = document.createElement("div");
+        meta.className = `q-meta ${item.badge}`;
+        meta.textContent = `السؤال ${toArabicDigits(index + 1)} • ${item.section}`;
+        header.appendChild(meta);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = item.q;
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `fb-${index}`;
+
+        const letters = ["أ", "ب", "ج", "د"];
+        item.options.forEach((opt, optIndex) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="opt-label">${letters[optIndex]}</span><span>${opt}</span>`;
+          btn.onclick = () => checkAnswer(index, optIndex, card, optsDiv, feedback);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(optsDiv);
+        card.appendChild(feedback);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qIndex, selectedIndex, card, optsDiv, feedback) {
+      const item = questions[qIndex];
+      const buttons = optsDiv.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) btn.classList.add("correct");
+      });
+
+      answered++;
+      if (selectedIndex === item.answer) {
+        score++;
+        playCorrectSound();
+        card.classList.add("answered-correct");
+        feedback.className = "feedback show correct";
+        feedback.innerHTML = `<strong>✔ إجابة صحيحة! أحسنت.</strong><br/>${item.exp}`;
+      } else {
+        wrongQuestions.push(toArabicDigits(qIndex + 1));
+        playWrongSound();
+        buttons[selectedIndex].classList.add("wrong");
+        card.classList.add("answered-wrong");
+        feedback.className = "feedback show wrong";
+        feedback.innerHTML = `<strong>✖ إجابة غير صحيحة.</strong><br/>التوضيح: ${item.exp}`;
+      }
+
+      updateStatus();
+    }
+
+    function updateStatus() {
+      document.getElementById("answered-count").textContent = toArabicDigits(answered);
+      document.getElementById("score-count").textContent = toArabicDigits(score);
+      document.getElementById("progress-bar").style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function showFinalResult() {
+      const studentName = document.getElementById("student-name").value.trim() || "غير مكتوب";
+      const studentPhone = document.getElementById("student-whatsapp").value.trim() || "غير مكتوب";
+      const pct = Math.round((score / questions.length) * 100);
+      const wrongList = wrongQuestions.length ? wrongQuestions.join("، ") : "لا توجد أخطاء!";
+
+      let msg = "";
+      if (pct >= 90) msg = "ممتاز جداً! مستوى متميز يؤهلك للتفوق في الشهادة السودانية.";
+      else if (pct >= 75) msg = "جيد جداً! أداء قوي، راجع الأسئلة التي أخطأت فيها فقط.";
+      else if (pct >= 50) msg = "مقبول! تحتاج لمراجعة مركزة لقواعد الاشتقاق والتطبيقات.";
+      else msg = "ابدأ المراجعة بهدوء، والرياضيات فهم وليس حفظ — حاول مرة أخرى!";
+
+      document.getElementById("final-score").textContent = toArabicDigits(score);
+      document.getElementById("result-msg").textContent = msg;
+
+      document.getElementById("student-summary").innerHTML = `
+        <strong>👤 اسم الطالب:</strong> ${studentName}<br/>
+        <strong>📱 رقم الواتساب للتواصل:</strong> <span dir="ltr">${studentPhone}</span><br/>
+        <strong>🎯 الدرجة النهائية:</strong> ${toArabicDigits(score)} من ٢٠ (${toArabicDigits(pct)}٪)<br/>
+        <strong>📝 الأسئلة المُجابة:</strong> ${toArabicDigits(answered)} من ٢٠<br/>
+        <strong>⚠️ أرقام الأسئلة التي بها أخطاء:</strong> ${wrongList}
+      `;
+
+      const waText =
+        `السلام عليكم أستاذ شهاب الدين البشرى\n` +
+        `نتيجة اختبار: التفاضل (الباب الثالث)\n` +
+        `👤 اسم الطالب: ${studentName}\n` +
+        `📱 رقم الواتساب: ${studentPhone}\n` +
+        `🎯 الدرجة: ${toArabicDigits(score)} / ٢٠ (${toArabicDigits(pct)}٪)\n` +
+        `⚠️ الأسئلة التي بها أخطاء: ${wrongList}`;
+
+      document.getElementById("whatsapp-send-btn").href =
+        `https://wa.me/${TEACHER_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+      const box = document.getElementById("result-box");
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleNextExam(e) {
+      if (NEXT_EXAM_URL) {
+        e.currentTarget.href = NEXT_EXAM_URL;
+        return true;
+      }
+      e.preventDefault();
+      alert("الاختبار التالي (الباب الرابع) قيد الإعداد! بمجرد تجهيزه سيعمل هذا الزر للانتقال المباشر إليه.");
+      return false;
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
